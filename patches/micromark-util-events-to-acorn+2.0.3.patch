@@ -1,0 +1,16 @@
+diff --git a/node_modules/micromark-util-events-to-acorn/lib/index.js b/node_modules/micromark-util-events-to-acorn/lib/index.js
+index 1403f0c..f19069d 100644
+--- a/node_modules/micromark-util-events-to-acorn/lib/index.js
++++ b/node_modules/micromark-util-events-to-acorn/lib/index.js
+@@ -57,8 +57,11 @@ export function eventsToAcorn(events, options) {
+     });
+   }
+   try {
++    console.info('micromark-util-events-to-acorn:eventsToAcorn parseExpressionAt', value);
+     estree = options.expression && !isEmptyExpression ? options.acorn.parseExpressionAt(value, 0, acornConfig) : options.acorn.parse(value, acornConfig);
++    console.info('micromark-util-events-to-acorn:eventsToAcorn parse successful', value);
+   } catch (error_) {
++    console.error('micromark-util-events-to-acorn:eventsToAcorn parse failed', value, error_.message);
+     const error = /** @type {AcornError} */error_;
+     const point = parseOffsetToUnistPoint(error.pos);
+     error.message = String(error.message).replace(/ \(\d+:\d+\)$/, '');
